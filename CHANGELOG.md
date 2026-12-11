@@ -1,13 +1,62 @@
-## Unreleased
+## 3.0.0
 
 ### Features
-* Add experimental Kubernetes engine support backed by FabricOps.
-* Route Kubernetes `fablo chaincode invoke` and `fablo chaincode query` through `fabricopsctl`.
+* Experimental Fabric-X support (`global.provider: "fabric-x"`):
+  * Add experimental `provider` field to the config schema and provider-aware validation gates [#794](https://github.com/hyperledger-labs/fablo/pull/794) [#796](https://github.com/hyperledger-labs/fablo/pull/796)
+  * Single-container Fabric-X devnet environment and lifecycle commands [#798](https://github.com/hyperledger-labs/fablo/pull/798) [#799](https://github.com/hyperledger-labs/fablo/pull/799)
+  * Route the Fabric-X provider through an isolated Docker writer [#800](https://github.com/hyperledger-labs/fablo/pull/800)
+  * `fablo init fabric-x` command [#811](https://github.com/hyperledger-labs/fablo/pull/811)
+  * Configurable Fabric-X channel, application organization and namespaces [#824](https://github.com/hyperledger-labs/fablo/pull/824) [#830](https://github.com/hyperledger-labs/fablo/pull/830) [#828](https://github.com/hyperledger-labs/fablo/pull/828)
+  * Configurable Fabric-X image versions; pin and verify a compatible version set [#831](https://github.com/hyperledger-labs/fablo/pull/831) [#867](https://github.com/hyperledger-labs/fablo/pull/867)
+  * Generate networks for multiple application organizations [#858](https://github.com/hyperledger-labs/fablo/pull/858)
+  * Configurable Fabric-X orderer topology [#863](https://github.com/hyperledger-labs/fablo/pull/863)
+  * Simplify the Fabric-X configuration schema [#874](https://github.com/hyperledger-labs/fablo/pull/874)
+* Add experimental Kubernetes engine support backed by FabricOps; route Kubernetes `fablo chaincode invoke` and `fablo chaincode query` through `fabricopsctl` [#785](https://github.com/hyperledger-labs/fablo/pull/785)
+* Support dynamic configuration overrides in `fablo init` [#732](https://github.com/hyperledger-labs/fablo/pull/732)
+* Fablo MCP server [#840](https://github.com/hyperledger-labs/fablo/pull/840)
+* Distribute Fablo via NPM [#871](https://github.com/hyperledger-labs/fablo/pull/871)
+
+### Bug Fixes
+* Fix BFT orderers in peer organizations (`OrdererEndpoints` now list only the organization's own orderers) [#845](https://github.com/hyperledger-labs/fablo/pull/845)
+* Validate Fabric-X organization topology [#854](https://github.com/hyperledger-labs/fablo/pull/854)
+* Exit with non-zero code on unsupported Fabric-X commands [#853](https://github.com/hyperledger-labs/fablo/pull/853)
+* Fix Fabric-X namespace listing [#810](https://github.com/hyperledger-labs/fablo/pull/810)
+* Support Docker Engine 29 [#868](https://github.com/hyperledger-labs/fablo/pull/868)
+* Replace raw EJS output with escaped output in chaincode templates [#773](https://github.com/hyperledger-labs/fablo/pull/773)
+* Prevent CCaaS package peer overwrite [#780](https://github.com/hyperledger-labs/fablo/pull/780)
+* Correct `init`/`initRequired` validation warning messages [#777](https://github.com/hyperledger-labs/fablo/pull/777)
+* Guard `Consortium` field for Fabric v3 in `configtx.yaml` [#770](https://github.com/hyperledger-labs/fablo/pull/770)
+* Add missing `mysql` option to `CAJson.db` TypeScript type [#723](https://github.com/hyperledger-labs/fablo/pull/723)
+* Print full error details and exit non-zero on validation errors [#737](https://github.com/hyperledger-labs/fablo/pull/737)
+* Correct orderer TLS path in connection profile [#730](https://github.com/hyperledger-labs/fablo/pull/730)
+* Correct YAML indentation for per-org Explorer service in Docker Compose template [#728](https://github.com/hyperledger-labs/fablo/pull/728)
+* Prevent `fabloRest` and `peerDevMode` from being used simultaneously [#698](https://github.com/hyperledger-labs/fablo/pull/698)
+* Remove redundant Fabric version validation [#841](https://github.com/hyperledger-labs/fablo/pull/841)
 
 ### Documentation
+* fablo.io documentation website (Jekyll, dark terminal theme) [#786](https://github.com/hyperledger-labs/fablo/pull/786)
+* Build and improve the documentation website; copy button next to commands; fix CLI command tables rendering [#807](https://github.com/hyperledger-labs/fablo/pull/807) [#805](https://github.com/hyperledger-labs/fablo/pull/805) [#804](https://github.com/hyperledger-labs/fablo/pull/804)
+* Sync documentation with the implementation [#815](https://github.com/hyperledger-labs/fablo/pull/815)
+* Document Fabric-X support [#876](https://github.com/hyperledger-labs/fablo/pull/876)
 * Document that FabricOps-backed Kubernetes networks require `global.tls=true` when channels are declared. Docker-based local development networks can still use non-TLS configurations.
+* Add reusable Fablo agent skill [#839](https://github.com/hyperledger-labs/fablo/pull/839)
+* Add link to internship talk [#669](https://github.com/hyperledger-labs/fablo/pull/669)
+* Update `MAINTAINERS.md` [#747](https://github.com/hyperledger-labs/fablo/pull/747)
+
+### Testing
+* Add Fabric-X e2e test script and CI integration; Fabric-X app transaction in the e2e test [#816](https://github.com/hyperledger-labs/fablo/pull/816) [#857](https://github.com/hyperledger-labs/fablo/pull/857)
+* Clean up Fabric-X template names, help and e2e duplication [#855](https://github.com/hyperledger-labs/fablo/pull/855)
+* Pre-build Java chaincode jar in Raft e2e test [#775](https://github.com/hyperledger-labs/fablo/pull/775)
+
+### Chore & Maintenance
+* Manual version bump workflow with PR automation [#719](https://github.com/hyperledger-labs/fablo/pull/719)
+* Implement issues by agents in GitHub Actions; `/implement` on PRs [#814](https://github.com/hyperledger-labs/fablo/pull/814) [#829](https://github.com/hyperledger-labs/fablo/pull/829) [#832](https://github.com/hyperledger-labs/fablo/pull/832) [#864](https://github.com/hyperledger-labs/fablo/pull/864)
+* Jaiph docs parity checks; move Jaiph programs to 0.15.0 [#808](https://github.com/hyperledger-labs/fablo/pull/808) [#813](https://github.com/hyperledger-labs/fablo/pull/813) [#844](https://github.com/hyperledger-labs/fablo/pull/844)
+* Code formatting and dependency lock updates [#870](https://github.com/hyperledger-labs/fablo/pull/870)
+* Dependency bumps: `js-yaml`, `form-data`, `fast-xml-parser`, `postcss`, `@grpc/grpc-js`, `esbuild`, `tsx`, `protobufjs`, `fabric-shim`, `golang.org/x/net` [#765](https://github.com/hyperledger-labs/fablo/pull/765) [#766](https://github.com/hyperledger-labs/fablo/pull/766) [#767](https://github.com/hyperledger-labs/fablo/pull/767) [#768](https://github.com/hyperledger-labs/fablo/pull/768) [#769](https://github.com/hyperledger-labs/fablo/pull/769) [#776](https://github.com/hyperledger-labs/fablo/pull/776) [#782](https://github.com/hyperledger-labs/fablo/pull/782) [#783](https://github.com/hyperledger-labs/fablo/pull/783) [#784](https://github.com/hyperledger-labs/fablo/pull/784) [#834](https://github.com/hyperledger-labs/fablo/pull/834) [#838](https://github.com/hyperledger-labs/fablo/pull/838)
 
 ### Notes
+* Fabric-X and Kubernetes support are experimental.
 * The Kubernetes engine targets FabricOps `v0.1.1` or newer for channel participation, peer/orderer readiness, and CCaaS lifecycle fixes.
 * Chaincode invoke/query support requires a `fabricopsctl` build with raw Fabric payload support.
 
