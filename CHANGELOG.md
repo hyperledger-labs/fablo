@@ -1,8 +1,8 @@
 ## 3.0.0
 
 ### Features
-* Experimental Fabric-X support (`global.provider: "fabric-x"`):
-  * Add experimental `provider` field to the config schema and provider-aware validation gates [#794](https://github.com/hyperledger-labs/fablo/pull/794) [#796](https://github.com/hyperledger-labs/fablo/pull/796)
+* Fabric-X support (`global.provider: "fabric-x"`):
+  * Add `provider` field to the config schema and provider-aware validation gates [#794](https://github.com/hyperledger-labs/fablo/pull/794) [#796](https://github.com/hyperledger-labs/fablo/pull/796)
   * Single-container Fabric-X devnet environment and lifecycle commands [#798](https://github.com/hyperledger-labs/fablo/pull/798) [#799](https://github.com/hyperledger-labs/fablo/pull/799)
   * Route the Fabric-X provider through an isolated Docker writer [#800](https://github.com/hyperledger-labs/fablo/pull/800)
   * `fablo init fabric-x` command [#811](https://github.com/hyperledger-labs/fablo/pull/811)
@@ -56,7 +56,7 @@
 * Dependency bumps: `js-yaml`, `form-data`, `fast-xml-parser`, `postcss`, `@grpc/grpc-js`, `esbuild`, `tsx`, `protobufjs`, `fabric-shim`, `golang.org/x/net` [#765](https://github.com/hyperledger-labs/fablo/pull/765) [#766](https://github.com/hyperledger-labs/fablo/pull/766) [#767](https://github.com/hyperledger-labs/fablo/pull/767) [#768](https://github.com/hyperledger-labs/fablo/pull/768) [#769](https://github.com/hyperledger-labs/fablo/pull/769) [#776](https://github.com/hyperledger-labs/fablo/pull/776) [#782](https://github.com/hyperledger-labs/fablo/pull/782) [#783](https://github.com/hyperledger-labs/fablo/pull/783) [#784](https://github.com/hyperledger-labs/fablo/pull/784) [#834](https://github.com/hyperledger-labs/fablo/pull/834) [#838](https://github.com/hyperledger-labs/fablo/pull/838)
 
 ### Notes
-* Fabric-X and Kubernetes support are experimental.
+* Kubernetes support is experimental.
 * The Kubernetes engine targets FabricOps `v0.1.1` or newer for channel participation, peer/orderer readiness, and CCaaS lifecycle fixes.
 * Chaincode invoke/query support requires a `fabricopsctl` build with raw Fabric payload support.
 
