@@ -587,7 +587,7 @@ Switches the current script to the selected version.
 ## Fablo config
 
 The Fablo config is a single JSON or YAML file that describes the desired Hyperledger Fabric network topology (network settings, CA, orderer, organizations, peers, channels, chaincodes).
-It must be compatible with the [schema](https://github.com/hyperledger-labs/fablo/releases/download/2.6.0/schema.json), which the `fablo validate` command checks.
+It must be compatible with the [schema](https://github.com/hyperledger-labs/fablo/releases/download/3.0.0/schema.json), which the `fablo validate` command checks.
 You can generate a basic config with the `./fablo init` command.
 See the [samples](https://github.com/hyperledger-labs/fablo/blob/main/samples/) directory for more complex examples.
 
@@ -595,7 +595,7 @@ The basic structure of a Fablo configuration file is as follows:
 
 ```json
 {
-  "$schema": "https://github.com/hyperledger-labs/fablo/releases/download/2.6.0/schema.json",
+  "$schema": "https://github.com/hyperledger-labs/fablo/releases/download/3.0.0/schema.json",
   "global": { ... },
   "orgs": [ ... ],
   "channels": [ ... ],
@@ -871,7 +871,7 @@ Default 1-party orderer example (scaffolded by `fablo init fabric-x`):
 
 ```yaml
 ---
-"$schema": https://github.com/hyperledger-labs/fablo/releases/download/2.6.0/schema.json
+"$schema": https://github.com/hyperledger-labs/fablo/releases/download/3.0.0/schema.json
 global:
   fabricVersion: 2.5.16
   tls: false
